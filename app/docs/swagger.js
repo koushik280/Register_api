@@ -1,8 +1,8 @@
 // docs/swagger.js
-import swaggerJsdoc from 'swagger-jsdoc';
-import swaggerUi from 'swagger-ui-express';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import swaggerJsdoc from "swagger-jsdoc";
+import swaggerUi from "swagger-ui-express";
+import path from "path";
+import { fileURLToPath } from "url";
 
 // Get __dirname equivalent in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -13,10 +13,10 @@ const __dirname = path.dirname(__filename);
  */
 const options = {
   definition: {
-    openapi: '3.0.0',
+    openapi: "3.0.0",
     info: {
-      title: 'User Registration API',
-      version: '1.0.0',
+      title: "User Registration API",
+      version: "1.0.0",
       description: `
 # 🚀 User Registration & Authentication API
 
@@ -62,144 +62,159 @@ A complete REST API for user registration, authentication, and profile managemen
 - Token expires in 7 days (configurable)
       `,
       contact: {
-        name: 'API Support',
-        email: 'support@example.com',
-        url: 'https://example.com/support'
+        name: "API Support",
+        email: "support@example.com",
+        url: "https://example.com/support",
       },
       license: {
-        name: 'MIT',
-        url: 'https://opensource.org/licenses/MIT'
-      }
+        name: "MIT",
+        url: "https://opensource.org/licenses/MIT",
+      },
     },
     servers: [
       {
-        url: process.env.API_URL || 'http://localhost:5000',
-        description: 'Development Server'
-      }
+        url: "https://register-api-a45n.onrender.com",
+        description: "Production (Render)",
+      },
+      {
+        url: process.env.API_URL || "http://localhost:5000",
+        description: "Development Server",
+      },
     ],
     components: {
       securitySchemes: {
         bearerAuth: {
-          type: 'http',
-          scheme: 'bearer',
-          bearerFormat: 'JWT',
-          description: 'Enter JWT token in format: Bearer <token>'
-        }
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+          description: "Enter JWT token in format: Bearer <token>",
+        },
       },
       schemas: {
         User: {
-          type: 'object',
-          required: ['name', 'email', 'password', 'gender', 'dob', 'termsAccepted'],
+          type: "object",
+          required: [
+            "name",
+            "email",
+            "password",
+            "gender",
+            "dob",
+            "termsAccepted",
+          ],
           properties: {
             name: {
-              type: 'string',
+              type: "string",
               minLength: 2,
-              example: 'John Doe',
-              description: 'User full name'
+              example: "John Doe",
+              description: "User full name",
             },
             email: {
-              type: 'string',
-              format: 'email',
-              example: 'john@example.com',
-              description: 'User email address (must be unique)'
+              type: "string",
+              format: "email",
+              example: "john@example.com",
+              description: "User email address (must be unique)",
             },
             password: {
-              type: 'string',
-              format: 'password',
+              type: "string",
+              format: "password",
               minLength: 6,
-              example: 'password123',
-              description: 'User password (min 6 characters)'
+              example: "password123",
+              description: "User password (min 6 characters)",
             },
             gender: {
-              type: 'string',
-              enum: ['male', 'female', 'other'],
-              example: 'male',
-              description: 'User gender'
+              type: "string",
+              enum: ["male", "female", "other"],
+              example: "male",
+              description: "User gender",
             },
             dob: {
-              type: 'string',
-              format: 'date',
-              example: '1990-01-01',
-              description: 'Date of birth (YYYY-MM-DD)'
+              type: "string",
+              format: "date",
+              example: "1990-01-01",
+              description: "Date of birth (YYYY-MM-DD)",
             },
             profession: {
-              type: 'string',
-              example: 'Masters',
-              description: 'Profession field (part of specialization)'
+              type: "string",
+              example: "Masters",
+              description: "Profession field (part of specialization)",
             },
             specialization: {
-              type: 'string',
-              example: 'CSC',
-              description: 'Specialization field (part of specialization)'
+              type: "string",
+              example: "CSC",
+              description: "Specialization field (part of specialization)",
             },
             specializationObj: {
-              type: 'string',
-              example: '{"profession": "Masters", "specialization": "Computer Science"}',
-              description: 'Specialization as JSON string'
+              type: "string",
+              example:
+                '{"profession": "Masters", "specialization": "Computer Science"}',
+              description: "Specialization as JSON string",
             },
             termsAccepted: {
-              type: 'boolean',
+              type: "boolean",
               example: true,
-              description: 'Must be true to register'
-            }
-          }
+              description: "Must be true to register",
+            },
+          },
         },
         LoginCredentials: {
-          type: 'object',
-          required: ['email', 'password'],
+          type: "object",
+          required: ["email", "password"],
           properties: {
             email: {
-              type: 'string',
-              format: 'email',
-              example: 'john@example.com'
+              type: "string",
+              format: "email",
+              example: "john@example.com",
             },
             password: {
-              type: 'string',
-              format: 'password',
-              example: 'password123'
-            }
-          }
-        }
+              type: "string",
+              format: "password",
+              example: "password123",
+            },
+          },
+        },
       },
       responses: {
         UnauthorizedError: {
-          description: 'Access token is missing or invalid'
+          description: "Access token is missing or invalid",
         },
         ValidationError: {
-          description: 'Request validation failed'
+          description: "Request validation failed",
         },
         ConflictError: {
-          description: 'Resource already exists (duplicate email)'
+          description: "Resource already exists (duplicate email)",
         },
         ServerError: {
-          description: 'Internal server error'
-        }
-      }
+          description: "Internal server error",
+        },
+      },
     },
     tags: [
       {
-        name: 'Authentication',
-        description: 'User registration and login endpoints'
+        name: "Authentication",
+        description: "User registration and login endpoints",
       },
       {
-        name: 'System',
-        description: 'System health and information endpoints'
-      }
-    ]
+        name: "System",
+        description: "System health and information endpoints",
+      },
+    ],
   },
   // FIXED: Correct path to your route files
   apis: [
-    './app/routes/*.js',              // Relative path from project root
-    path.join(__dirname, '../app/routes/*.js'), // Absolute path
-    'app/routes/*.js'                 // Alternative path
-  ]
+    "./app/routes/*.js", // Relative path from project root
+    path.join(__dirname, "../app/routes/*.js"), // Absolute path
+    "app/routes/*.js", // Alternative path
+  ],
 };
 
 // Generate swagger specification
 const swaggerSpec = swaggerJsdoc(options);
 
 // Debug: Check if paths are found
-console.log('🔍 Swagger paths found:', Object.keys(swaggerSpec.paths || {}).length);
+console.log(
+  "🔍 Swagger paths found:",
+  Object.keys(swaggerSpec.paths || {}).length,
+);
 
 /**
  * Setup Swagger documentation
@@ -207,37 +222,43 @@ console.log('🔍 Swagger paths found:', Object.keys(swaggerSpec.paths || {}).le
  */
 const swaggerDocs = (app) => {
   // Serve Swagger UI
-  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-    explorer: true,
-    customSiteTitle: 'User Registration API Documentation',
-    customCss: `
+  app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec, {
+      explorer: true,
+      customSiteTitle: "User Registration API Documentation",
+      customCss: `
       .swagger-ui .topbar { display: none }
       .swagger-ui .info { margin: 20px 0; }
       .swagger-ui .scheme-container { margin: 20px 0; }
     `,
-    swaggerOptions: {
-      docExpansion: 'none',
-      filter: true,
-      showRequestDuration: true,
-      tryItOutEnabled: true
-    }
-  }));
+      swaggerOptions: {
+        docExpansion: "none",
+        filter: true,
+        showRequestDuration: true,
+        tryItOutEnabled: true,
+      },
+    }),
+  );
 
   // Serve Swagger JSON
-  app.get('/api-docs.json', (req, res) => {
-    res.setHeader('Content-Type', 'application/json');
+  app.get("/api-docs.json", (req, res) => {
+    res.setHeader("Content-Type", "application/json");
     res.send(swaggerSpec);
   });
 
-  console.log(`📚 Swagger docs available at ${process.env.API_URL || 'http://localhost:5000'}/api-docs`);
-  
+  console.log(
+    `📚 Swagger docs available at ${process.env.API_URL || "http://localhost:5000"}/api-docs`,
+  );
+
   // Debug endpoint
-  app.get('/swagger-debug', (req, res) => {
+  app.get("/swagger-debug", (req, res) => {
     res.json({
       paths: Object.keys(swaggerSpec.paths || {}),
       totalEndpoints: Object.keys(swaggerSpec.paths || {}).length,
-      routeFiles: ['auth.route.js'],
-      apisConfig: options.apis
+      routeFiles: ["auth.route.js"],
+      apisConfig: options.apis,
     });
   });
 };
